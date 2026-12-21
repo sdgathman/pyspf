@@ -1225,6 +1225,8 @@ class query(object):
               if dns_list:
                   # a[0][:0] is '' for py3dns-3.0.2, otherwise b''
                   a = [a[0][:0].join(a) for a in dns_list if a]
+                  if not a:
+                      return []
                   # FIXME: workaround for error in py3dns-3.0.2
                   if isinstance(a[0],bytes):
                       return a
